@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3 text-center">🎯 搜尋結果（共 {{ count }} 筆）</h3>
+
+{% if results %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for game in results %}
+    <div class="col">
+        <div class="card shadow-sm h-100">
+            {% if game.header_image %}
+            <img src="{{ game.header_image }}" class="card-img-top" alt="{{ game.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ game.name }}</h5>
+                <p class="card-text">
+                    類型：{{ game.genre }}<br>
+                    公司：{{ game.company }}<br>
+                    發行時間：{{ game.release }}<br>
+                    分級：{{ game.rating }}<br>
+                    價格：<strong>{{ game.price or 'N/A' }}</strong><br>
+                    {% if game.review_summary %}
+                    評價：<span class="badge bg-info text-dark">{{ game.review_summary }}</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning text-center mt-4">
+    😢 沒有找到符合條件的遊戲。
+</div>
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">返回搜尋</a>
+</div>
+{% endblock %}

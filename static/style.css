@@ -1,0 +1,12 @@
+.card img {
+    object-fit: cover;
+    height: 200px;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}

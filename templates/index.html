@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4 text-center">🔍 遊戲資訊搜尋</h2>
+
+<form method="get" action="{{ url_for('search') }}" class="p-4 shadow-sm bg-white rounded">
+    <div class="mb-3">
+        <label for="q" class="form-label">關鍵字搜尋</label>
+        <input type="text" class="form-control" id="q" name="q" placeholder="輸入遊戲名稱... 例如 Elden Ring 或 Cyberpunk">
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <label for="genre" class="form-label">遊戲類型</label>
+            <select name="genre" id="genre" class="form-select">
+                <option value="">不限</option>
+                {% for g in genres %}
+                <option value="{{ g }}">{{ g }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label for="company" class="form-label">遊戲公司</label>
+            <select name="company" id="company" class="form-select">
+                <option value="">不限</option>
+                {% for c in companies %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label for="release" class="form-label">發行時間</label>
+            <select name="release" id="release" class="form-select">
+                <option value="">不限</option>
+                {% for r in releases %}
+                <option value="{{ r }}">{{ r }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label for="rating" class="form-label">遊戲分級</label>
+            <select name="rating" id="rating" class="form-select">
+                <option value="">不限</option>
+                {% for r in ratings %}
+                <option value="{{ r }}">{{ r }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary px-5">開始搜尋</button>
+    </div>
+</form>
+{% endblock %}
